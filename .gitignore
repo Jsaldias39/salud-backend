@@ -1,0 +1,24 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local / secretos (no commitear credenciales reales)
+*.local.json
+.env

@@ -1,0 +1,95 @@
+-- =============================================================================
+-- SALUD v3.3.3 — 010_physical_hardening_TODO.sql
+-- Capa FÍSICA que va DESPUÉS de la migración inicial de EF Core (que crea tablas/PK/columnas).
+--
+-- Todo aquí es una DECISIÓN FÍSICA ABIERTA (§5 / §11 del modelo). NO está implementado: son
+-- plantillas + los textos EXACTOS de las notas HARDENING/REC del modelo, para completarlos con el
+-- equipo. Regla de oro: no inventar índices finales, defaults, particiones ni constraints no declarados.
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1) RLS POR TENANT (regla §2/§3) — aplica a las 101 tablas con `tenant_id`.
+--    Plantilla (repetir por tabla tenant-scoped; la lista está en tools/inventory.json -> tenant_scoped):
+-- -----------------------------------------------------------------------------
+-- ALTER TABLE <schema>.<tabla> ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE <schema>.<tabla> FORCE ROW LEVEL SECURITY;
+-- CREATE POLICY tenant_isolation ON <schema>.<tabla>
+--   USING (tenant_id = current_setting('app.tenant_id', true)::uuid);
+--   -- El session var lo fija TenantRlsConnectionInterceptor (SET app.tenant_id).
+-- TODO(§5): definir política para conexiones de sistema/jobs (sin tenant) y para lo financiero,
+--           que se scopea ADEMÁS por practice.practices.id.
+
+-- -----------------------------------------------------------------------------
+-- 2) APPEND-ONLY / <<LOG>> (regla §2) — 53 tablas. Prohibir UPDATE/DELETE a nivel BD (no solo app).
+--    Plantilla (repetir por tabla append-only; lista en tools/inventory.json -> append_only):
+-- -----------------------------------------------------------------------------
+-- REVOKE UPDATE, DELETE ON <schema>.<tabla> FROM PUBLIC, <rol_app>;
+--   -- o bien un trigger BEFORE UPDATE OR DELETE que haga RAISE EXCEPTION.
+-- TODO: incluye el Append-Only Ledger de accounting (CU-17): ajustes por contrapartida inversa, nunca UPDATE.
+
+-- -----------------------------------------------------------------------------
+-- 3) POLIMÓRFICOS SIN FK (REC 3.1) — pares (*_type, *_id) / (*_type_concept_id, *_id).
+--    No llevan FK real. Restringir discriminador a value_set cerrado + CHECK + trigger + barrido de huérfanos.
+--    Plantilla:
+-- -----------------------------------------------------------------------------
+-- ALTER TABLE <schema>.<tabla>
+--   ADD CONSTRAINT <tabla>_<disc>_chk
+--   CHECK (<disc>_type IN ( ... valores del value_set cerrado ... ));  -- TODO: value_set exacto
+-- -- + trigger que valide que (<disc>_type, <disc>_id) apunta a una fila existente del target correcto.
+-- -- + job de barrido de huérfanos (REC 3.1).
+-- TODO: la lista de discriminadores detectados está marcada en cada *Configuration.cs (// TODO(POLY REC 3.1)).
+
+-- -----------------------------------------------------------------------------
+-- 4) value[x] EXCLUSIVITY (REC 3.4) — clinical.observations / observation_components / forms.field_values.
+--    Exactamente UNA columna value_* poblada, según el discriminador technical_data_type.
+--    Plantilla (forms.field_values):
+-- -----------------------------------------------------------------------------
+-- ALTER TABLE forms.field_values ADD CONSTRAINT field_values_valuex_chk CHECK (
+--   (technical_data_type = 'string'  AND value_string  IS NOT NULL AND value_integer IS NULL AND ...)
+--   OR (technical_data_type = 'integer' AND value_integer IS NOT NULL AND value_string IS NULL AND ...)
+--   OR ... -- TODO: enumerar todas las columnas value_* declaradas en el modelo, sin inventar.
+-- );
+
+-- -----------------------------------------------------------------------------
+-- 5) HARDENING platform_ops (diagram_46 — texto EXACTO de la nota del modelo):
+-- -----------------------------------------------------------------------------
+-- - component_tools:   UNIQUE(service_component_id, tool_id, usage_concept_id).
+-- - deployments:       partial UNIQUE(service_component_id, environment_concept_id) WHERE is_current;
+--                      CHECK finished_at >= started_at.
+-- - health_checks:     CHECK timeout_ms < interval_seconds*1000 AND unhealthy_threshold >= 1.
+-- - health_check_runs: append-only; PARTITION BY recorded_at (monthly) + retention;
+--                      index (health_check_id, recorded_at DESC).
+-- - artifacts:         content-addressable; content_hash/storage_uri inmutables cuando is_immutable;
+--                      UNIQUE(artifact_ref).
+--   -- deployments.is_current es agregado derivado (REC 3.3): mantener por trigger/recompute.
+
+-- -----------------------------------------------------------------------------
+-- 6) HARDENING telemetry / 28B (diagram_28b — texto EXACTO):
+-- -----------------------------------------------------------------------------
+-- - client_contexts: sin PII en claro — solo *_hash + geo gruesa; is_bot filtra bots;
+--                    retención por telemetry.tracking_purpose_definitions.
+-- - web_vitals:      append-only; PARTITION BY created_at (monthly); CHECK metric_value >= 0;
+--                    index (route_template, metric_concept_id, measured_at).
+-- - Prohibido: texto clínico libre, diagnósticos, valores de laboratorio o URLs de documentos.
+
+-- -----------------------------------------------------------------------------
+-- 7) HARDENING qa_lab / 36B (diagram_36b — texto EXACTO):
+-- -----------------------------------------------------------------------------
+-- - test_schedules: UNIQUE(suite_id, environment_id, code); concurrency_policy controla corridas
+--                   solapadas; next_run_at derivado de cron_expression (recompute).
+-- - test_defects:   UNIQUE(tenant_id, defect_number); dedupe por (test_case_id, failure_signature_hash);
+--                   occurrences_count es derivado (REC 3.3).
+
+-- -----------------------------------------------------------------------------
+-- 8) GEOESPACIAL / PostGIS (REC 3.5, CU-07/20) — DECISIÓN ABIERTA:
+-- -----------------------------------------------------------------------------
+-- geo.location_pings / geofences guardan lat/lng numeric + geometry jsonb. Para el radar de 5 km real:
+--   -- ALTER TABLE geo.<tabla> ADD COLUMN geog geography(Point,4326);
+--   -- CREATE INDEX ... USING GIST (geog);
+--   -- consulta: ST_DWithin(geog, :punto, 5000).  (mantener numeric para display rápido)
+-- TODO: confirmar Postgres/PostGIS vs Mongo time-series para los pings de alta frecuencia (Fase 1).
+
+-- -----------------------------------------------------------------------------
+-- 9) OTRAS DECISIONES FÍSICAS §11 (no inventar): índices finales, defaults, orden de despliegue,
+--    provisión contable de asegurados (CU-03), retención/rollup de tablas append-only.
+-- -----------------------------------------------------------------------------

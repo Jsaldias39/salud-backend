@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Entidades POCO generadas desde el modelo v3.3.3. Sin dependencias de EF: dominio limpio. -->
+  <PropertyGroup>
+    <RootNamespace>Salud.Domain</RootNamespace>
+    <AssemblyName>Salud.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,639 @@
+{
+  "entity_count": 587,
+  "physical_schema_count": 38,
+  "field_count": 7786,
+  "physical_schemas": [
+    "accounting",
+    "ads",
+    "audit",
+    "auth_providers",
+    "authz",
+    "billing",
+    "chart",
+    "clinical",
+    "clinical_ext",
+    "common",
+    "community",
+    "consent",
+    "diagnostics",
+    "directory",
+    "erp",
+    "forms",
+    "geo",
+    "health_context",
+    "iam",
+    "identity_assurance",
+    "insurance",
+    "integrations",
+    "messaging",
+    "organization_extensions",
+    "payments",
+    "pharmacy",
+    "platform_ops",
+    "practice",
+    "profiles",
+    "qa_lab",
+    "read_models",
+    "reporting",
+    "scheduling",
+    "system_context",
+    "system_ops",
+    "telemetry",
+    "terminology",
+    "tracking"
+  ],
+  "cross_schema_unassigned": [
+    "practice + authz::delegated_access_approval_requests",
+    "practice + authz::delegated_access_grants",
+    "practice + authz::delegated_permission_set_items",
+    "practice + authz::delegated_permission_sets",
+    "practice + authz::delegation_events",
+    "practice + authz::organization_user_assignments",
+    "practice + authz::practitioner_delegate_assignments"
+  ],
+  "per_schema": {
+    "accounting": 18,
+    "ads": 23,
+    "audit": 84,
+    "auth_providers": 9,
+    "authz": 10,
+    "billing": 19,
+    "chart": 12,
+    "clinical": 16,
+    "clinical_ext": 20,
+    "common": 7,
+    "community": 11,
+    "consent": 2,
+    "diagnostics": 13,
+    "directory": 4,
+    "erp": 11,
+    "forms": 17,
+    "geo": 6,
+    "health_context": 10,
+    "iam": 8,
+    "identity_assurance": 11,
+    "insurance": 29,
+    "integrations": 19,
+    "messaging": 15,
+    "organization_extensions": 15,
+    "payments": 12,
+    "pharmacy": 28,
+    "platform_ops": 8,
+    "practice": 9,
+    "practice_authz": 7,
+    "profiles": 16,
+    "qa_lab": 13,
+    "read_models": 18,
+    "reporting": 12,
+    "scheduling": 12,
+    "system_context": 9,
+    "system_ops": 17,
+    "telemetry": 14,
+    "terminology": 15,
+    "tracking": 8
+  },
+  "unknown_types": {},
+  "physical_hints": [
+    {
+      "schema": "clinical",
+      "table": "encounters",
+      "raw": ".. defined in module 08 clinical ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "accounting",
+      "table": "journal_transactions",
+      "raw": ".. defined in module 16 accounting ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "clinical_ext",
+      "table": "clinical_alerts",
+      "raw": ".. defined in module 18 clinical_ext ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "patient_coverages",
+      "raw": ".. defined in module 26 insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "insurance_carriers",
+      "raw": ".. defined in module 26 insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "insurance_claims",
+      "raw": ".. defined in module 26B insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "claim_adjudication_versions",
+      "raw": ".. defined in module 26B insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "patient_coverages",
+      "raw": ".. defined in module 26 insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "insurance_brokers",
+      "raw": ".. defined in module 26 insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "insurance",
+      "table": "broker_carrier_agreements",
+      "raw": ".. defined in module 26 insurance ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "erp",
+      "table": "employees",
+      "raw": ".. defined in module 16 accounting ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "erp",
+      "table": "vendors",
+      "raw": ".. defined in module 17 billing ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "auth_providers",
+      "table": "iam_users",
+      "raw": ".. defined in module 01 iam ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "scheduling",
+      "table": "appointments",
+      "raw": ".. defined in module 08 clinical ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "scheduling",
+      "table": "practitioner_schedules",
+      "raw": ".. defined in module 18 clinical_ext ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "payments",
+      "table": "invoices",
+      "raw": ".. defined in module 17 billing ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "payments",
+      "table": "journal_transactions",
+      "raw": ".. defined in module 16 accounting ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "business_managers",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "ad_accounts",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "ad_sets",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "ad_creatives",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "ad_accounts",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "campaigns",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "ads",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "ads",
+      "table": "tracking_pixels",
+      "raw": ".. defined in module 43 ads ..",
+      "detail": "`[constraint / unparsed declaration]`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_stock_positions",
+      "raw": "PK",
+      "detail": "`id`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_stock_positions",
+      "raw": "UK",
+      "detail": "`location + product + lot`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_stock_positions",
+      "raw": "CHECK",
+      "detail": "`quantities >= 0`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_stock_positions",
+      "raw": "LOCK",
+      "detail": "`SELECT FOR UPDATE`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_stock_positions",
+      "raw": "VERSION",
+      "detail": "`row_version`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_ledger_entries",
+      "raw": "UK",
+      "detail": "`pharmacy + idempotency_key`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_ledger_entries",
+      "raw": "UK",
+      "detail": "`pharmacy + ledger_sequence`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_ledger_entries",
+      "raw": "CHECK",
+      "detail": "`non-zero delta`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_ledger_entries",
+      "raw": "UPDATE_DELETE",
+      "detail": "`forbidden`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_reservations",
+      "raw": "UK",
+      "detail": "`pharmacy + idempotency_key`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_reservations",
+      "raw": "EXCLUDE",
+      "detail": "`active allocation overlap when required`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "inventory_reservations",
+      "raw": "WORKER",
+      "detail": "`expiration release`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "diagnostic_study_prices",
+      "raw": "UK",
+      "detail": "`schedule + offering + version`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "diagnostic_study_prices",
+      "raw": "EXCLUDE",
+      "detail": "`no overlapping active effective periods`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "diagnostic_study_prices",
+      "raw": "CHECK",
+      "detail": "`amounts >= 0`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "patient_coverages",
+      "raw": "UK",
+      "detail": "`insurer + member identifier + effective period`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "patient_coverages",
+      "raw": "EXCLUDE",
+      "detail": "`conflicting primary coverage periods`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_adjudication_versions",
+      "raw": "UK",
+      "detail": "`claim + adjudication version`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_adjudication_versions",
+      "raw": "UPDATE_DELETE",
+      "detail": "`forbidden`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "identity_verification_attempts",
+      "raw": "UK",
+      "detail": "`case + endpoint + attempt number`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "identity_verification_attempts",
+      "raw": "UK",
+      "detail": "`endpoint + idempotency key`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "identity_verification_attempts",
+      "raw": "RETRY",
+      "detail": "`bounded policy only`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "user_activity_events",
+      "raw": "UK",
+      "detail": "`event schema + event idempotency key`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "user_activity_events",
+      "raw": "PARTITION",
+      "detail": "`received_at`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "user_activity_events",
+      "raw": "RETENTION",
+      "detail": "`purpose-specific`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "practitioner_delegate_assignments",
+      "raw": "EXCLUDE",
+      "detail": "`incompatible overlapping assignments`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "practitioner_delegate_assignments",
+      "raw": "CHECK",
+      "detail": "`signature permission requires authorized role`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "appointments",
+      "raw": "EXCLUDE",
+      "detail": "`practitioner/location time overlap`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "appointments",
+      "raw": "LOCK",
+      "detail": "`reservation confirmation transaction`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_appeal_decisions",
+      "raw": "UK",
+      "detail": "`dispute + decision version`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_appeal_decisions",
+      "raw": "UPDATE_DELETE",
+      "detail": "`forbidden`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_reversals",
+      "raw": "UK",
+      "detail": "`claim + idempotency_key`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "claim_reversals",
+      "raw": "UPDATE_DELETE",
+      "detail": "`forbidden`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "coordination_of_benefits",
+      "raw": "UK",
+      "detail": "`patient + determination version`"
+    },
+    {
+      "schema": "architecture_no_schema",
+      "table": "coordination_of_benefits",
+      "raw": "EXCLUDE",
+      "detail": "`overlapping active COB periods`"
+    }
+  ],
+  "append_only": [
+    "ads.ad_billing_events",
+    "ads.conversion_attributions",
+    "ads.delivery_status_snapshots",
+    "ads.insights_daily",
+    "ads.pixel_events",
+    "audit.analytics_governance_log",
+    "audit.audit_log",
+    "audit.data_access_log",
+    "audit.delegated_access_audit_log",
+    "audit.identity_verification_access_log",
+    "audit.insurance_decision_access_log",
+    "audit.moderation_events",
+    "audit.patient_content_access_log",
+    "audit.pharmacy_inventory_access_log",
+    "auth_providers.federated_login_attempts",
+    "billing.financial_kpi_snapshots",
+    "chart.note_release_events",
+    "clinical_ext.inventory_movements",
+    "diagnostics.diagnostic_release_events",
+    "forms.field_value_audit",
+    "geo.geofence_events",
+    "geo.location_pings",
+    "health_context.context_collection_runs",
+    "health_context.context_quality_reviews",
+    "iam.security_events",
+    "identity_assurance.identity_fraud_signals",
+    "integrations.integration_exchange_attempts",
+    "integrations.integration_exchange_records",
+    "integrations.webhook_delivery_evidence",
+    "messaging.dead_letter_jobs",
+    "messaging.delivery_receipts",
+    "messaging.domain_events",
+    "messaging.event_deliveries",
+    "payments.payment_webhook_events",
+    "platform_ops.health_check_runs",
+    "profiles.patient_merge_events",
+    "qa_lab.assertion_results",
+    "qa_lab.request_payloads",
+    "qa_lab.response_payloads",
+    "read_models.read_model_refresh_runs",
+    "scheduling.booking_reschedules",
+    "system_context.system_context_refresh_runs",
+    "system_ops.cross_border_transfer_events",
+    "system_ops.governance_change_log",
+    "system_ops.record_revisions",
+    "system_ops.restore_test_runs",
+    "system_ops.retention_executions",
+    "telemetry.user_activity_events",
+    "telemetry.web_vitals",
+    "terminology.catalog_import_batches",
+    "tracking.eta_estimates",
+    "tracking.shipment_handoffs",
+    "tracking.tracking_events"
+  ],
+  "tenant_scoped": [
+    "ads.ad_partners",
+    "ads.business_managers",
+    "audit.audit_log",
+    "audit.data_access_log",
+    "audit.tenants_history",
+    "auth_providers.federated_login_attempts",
+    "auth_providers.identity_providers",
+    "auth_providers.provider_tenant_bindings",
+    "auth_providers.provisioning_rules",
+    "authz.access_policies",
+    "authz.clinical_access_grants",
+    "authz.resource_scope_grants",
+    "authz.roles",
+    "authz.user_permission_grants",
+    "authz.user_role_assignments",
+    "chart.document_records",
+    "chart.specialty_chart_templates",
+    "clinical.appointments",
+    "clinical.care_episodes",
+    "clinical.encounters",
+    "clinical_ext.care_teams",
+    "clinical_ext.cds_rules",
+    "clinical_ext.immunization_schedules",
+    "clinical_ext.notifications",
+    "clinical_ext.order_sets",
+    "common.files",
+    "community.public_profiles",
+    "consent.consents",
+    "diagnostics.imaging_endpoints",
+    "directory.branches",
+    "directory.tenant_memberships",
+    "erp.contracts",
+    "erp.departments",
+    "erp.employment_records",
+    "erp.positions",
+    "forms.extension_target_policies",
+    "forms.field_assignments",
+    "geo.geofences",
+    "geo.tracked_subjects",
+    "identity_assurance.identity_authorities",
+    "insurance.employer_groups",
+    "insurance.insurance_brokers",
+    "insurance.insurance_carriers",
+    "integrations.provider_connections",
+    "integrations.webhook_subscriptions",
+    "messaging.domain_events",
+    "messaging.event_subscriptions",
+    "messaging.message_templates",
+    "messaging.notification_requests",
+    "messaging.outbox_messages",
+    "messaging.provider_channel_configs",
+    "messaging.queued_jobs",
+    "messaging.recipient_preferences",
+    "organization_extensions.diagnostic_units",
+    "organization_extensions.facility_licenses",
+    "organization_extensions.hospitals",
+    "organization_extensions.organization_data_boundaries",
+    "payments.gateway_connections",
+    "payments.payment_intents",
+    "payments.payment_methods",
+    "payments.payouts",
+    "pharmacy.pharmacies",
+    "platform_ops.artifacts",
+    "platform_ops.deployments",
+    "platform_ops.health_checks",
+    "platform_ops.health_incidents",
+    "platform_ops.service_components",
+    "platform_ops.tool_registry",
+    "practice.practices",
+    "practice_authz.delegated_permission_sets",
+    "qa_lab.test_defects",
+    "qa_lab.test_environments",
+    "qa_lab.test_runs",
+    "qa_lab.test_schedules",
+    "qa_lab.test_suites",
+    "read_models.erp_general_ledger_balance_v",
+    "read_models.system_admin_tenant_overview_v",
+    "reporting.dashboards",
+    "reporting.report_data_sources",
+    "reporting.report_definitions",
+    "reporting.report_executions",
+    "reporting.report_schedules",
+    "scheduling.appointment_bookings",
+    "scheduling.booking_policies",
+    "scheduling.schedulable_resources",
+    "scheduling.waitlist_entries",
+    "system_context.dynamic_enum_definitions",
+    "system_context.system_context_bindings",
+    "system_context.system_contexts",
+    "system_ops.backup_policies",
+    "system_ops.cross_border_transfer_events",
+    "system_ops.draft_records",
+    "system_ops.legal_holds",
+    "system_ops.tenant_residency_bindings",
+    "telemetry.user_activity_events",
+    "terminology.tenant_catalog_policies",
+    "terminology.tenant_concept_config",
+    "tracking.milestone_definitions",
+    "tracking.shipments",
+    "tracking.trackable_subjects",
+    "tracking.tracking_carriers"
+  ],
+  "pk_less": [
+    "billing.receivables_aging_view",
+    "chart.patient_timeline_view",
+    "clinical_ext.vital_signs_view",
+    "community.rating_aggregates",
+    "forms.resource_fields_view",
+    "read_models.broker_portfolio_v",
+    "read_models.diagnostic_unit_public_catalog_v",
+    "read_models.doctor_daily_workspace_v",
+    "read_models.erp_general_ledger_balance_v",
+    "read_models.erp_pharmacy_inventory_value_v",
+    "read_models.infrastructure_operations_dashboard_v",
+    "read_models.insurer_authorization_queue_v",
+    "read_models.insurer_claim_reconciliation_v",
+    "read_models.patient_health_timeline_v",
+    "read_models.pharmacy_public_stock_offer_v",
+    "read_models.public_provider_directory_v",
+    "read_models.system_admin_tenant_overview_v",
+    "read_models.system_admin_verification_queue_v"
+  ],
+  "composite_pk": [],
+  "fk_wired": 3259,
+  "fk_todo": 37
+}
